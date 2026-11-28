@@ -6,8 +6,8 @@ A equipe saiu e o app nao roda mais.
 
 ## Aluno
 
-- Nome:
-- Matricula:
+- Nome: Lucas José Monteiro Sales Barreto
+- Matricula: 1250115643
 
 ## Como rodar
 
