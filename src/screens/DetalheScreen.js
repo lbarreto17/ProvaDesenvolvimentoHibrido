@@ -13,10 +13,12 @@ export default function DetalheScreen({ route }) {
     buscarProduto(produtoId).then(setProduto);
     listarAvaliacoes(produtoId).then(setAvaliacoes);
 
-    // atualiza o preco enquanto a tela esta aberta
-    setInterval(() => {
+    const intervalo = setInterval(() => {
       buscarProduto(produtoId).then(setProduto);
     }, INTERVALO_ATUALIZACAO);
+
+    return () => clearInterval(intervalo);
+
   }, [produtoId]);
 
   if (!produto) return <ActivityIndicator style={styles.container} />;
@@ -28,9 +30,15 @@ export default function DetalheScreen({ route }) {
       <Text>R$ {produto.price}</Text>
 
       <Text style={styles.subtitulo}>Avaliações</Text>
-      {avaliacoes.length === 0 && <Text>Nenhuma avaliação ainda.</Text>}
+
+      {avaliacoes.length === 0 && (
+        <Text>Nenhuma avaliação ainda.</Text>
+      )}
+
       {avaliacoes.map((a) => (
-        <Text key={a.id}>{'★'.repeat(a.nota)} {a.comentario}</Text>
+        <Text key={a.id}>
+          {'★'.repeat(a.nota)} {a.comentario}
+        </Text>
       ))}
     </View>
   );
