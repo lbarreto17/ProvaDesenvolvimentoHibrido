@@ -22,7 +22,8 @@ Depois abra no navegador (tecla `w`), no emulador Android (tecla `a`) ou no Expo
 
 | Arquivo | O que estava errado | Como corrigi |
 |---|---|---|
-| | | |
+| App.js | Importação do arquivo ProdutoScreen, que não existe no projeto. | Corrigi a importação para DetalheScreen e atualizei o componente na navegação. |
+| App.js | Ausência do FavoritosProvider, fazendo com que o contexto retornasse null. | Importei o FavoritosProvider e envolvi o sistema de navegação com ele. |
 
 ## Questao 2 - Avaliacoes no Firebase
 
